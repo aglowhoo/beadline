@@ -150,6 +150,13 @@ private fun App(vm: MainViewModel, data: AppData, today: LocalDate) {
         }
     }
 
+    fun rest(habit: Habit, date: LocalDate, rest: Boolean) {
+        vm.act { setRest(habit.id, date, rest) }
+        if (rest && date == today) vm.cancelReminder(habit.id)
+    }
+
+    val snackbarHost: @Composable () -> Unit = { SnackbarHost(snackbar) { RecordedSnackbar(it) } }
+
     when (val top = stack.lastOrNull()) {
         null -> Scaffold(
             topBar = {
@@ -188,7 +195,7 @@ private fun App(vm: MainViewModel, data: AppData, today: LocalDate) {
                     ) { Icon(painterResource(R.drawable.ic_add), stringResource(R.string.add_habit)) }
                 }
             },
-            snackbarHost = { SnackbarHost(snackbar) { RecordedSnackbar(it) } },
+            snackbarHost = snackbarHost,
         ) { padding ->
             val modifier = Modifier.padding(padding)
             when (tab) {
@@ -266,6 +273,12 @@ private fun App(vm: MainViewModel, data: AppData, today: LocalDate) {
                         tab = 1
                         stack = ArrayList()
                     },
+                    onTap = { tap(habit, today) },
+                    onLongPress = { sheet = Target(habit.id, today) },
+                    onRest = { rest(habit, today, it) },
+                    onFix = { amount = Target(habit.id, today) },
+                    onMemo = { memo = Target(habit.id, today) },
+                    snackbarHost = snackbarHost,
                 )
             }
         }
@@ -301,9 +314,8 @@ private fun App(vm: MainViewModel, data: AppData, today: LocalDate) {
         HabitSheet(
             habit, target.date, isToday,
             onDismiss = { sheet = null },
-            onRest = { rest ->
-                vm.act { setRest(habit.id, target.date, rest) }
-                if (rest && isToday) vm.cancelReminder(habit.id)
+            onRest = {
+                rest(habit, target.date, it)
                 sheet = null
             },
             onFix = { sheet = null; amount = target },
@@ -313,6 +325,8 @@ private fun App(vm: MainViewModel, data: AppData, today: LocalDate) {
                 sheet = null
                 vm.act { pause(habit, today) }
                 vm.cancelReminder(habit.id)
+                // 習慣の画面から開いたときは、「⋮」の休止と同じように前の画面へ戻る
+                if (stack.lastOrNull() is Screen.Detail) pop()
             }),
         )
     }

@@ -72,6 +72,15 @@ fun StatsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // 「—」が出ているときだけ、意味を書く
+        if (total.percent == null || rates.any { it.percent == null }) {
+            Text(
+                stringResource(R.string.rate_none),
+                Modifier.padding(start = 20.dp, end = 20.dp, bottom = 10.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.sp,
+            )
+        }
         Heatmap(today, MaterialTheme.colorScheme.onBackground) { date ->
             val o = overall(active, date, today)
             if (o.expected == 0) 0f else o.done.toFloat() / o.expected

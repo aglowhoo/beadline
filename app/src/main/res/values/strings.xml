@@ -15,6 +15,7 @@
     <string name="pattern_header">M月d日（E）</string>
     <string name="pattern_day">M月d日</string>
     <string name="pattern_month">yyyy年M月</string>
+    <string name="pattern_month_short">M月</string>
 
     <!-- 今日 -->
     <string name="settings">設定</string>
@@ -22,6 +23,7 @@
     <string name="empty_title">習慣はまだありません</string>
     <string name="empty_text">最初の1粒から始めます。</string>
     <string name="paused_count">休止中の習慣 %d件</string>
+    <string name="long_press_hint">長押しすると、休みやメモを使えます</string>
     <string name="recorded">%sを記録しました</string>
     <string name="memo">メモ</string>
     <string name="undo_record">取り消す</string>
@@ -105,6 +107,7 @@
     <string name="period_month">月</string>
     <string name="period_year">年</string>
     <string name="overall_rate">全体の達成率</string>
+    <string name="rate_none">「—」は、まだ数える日がないしるしです</string>
     <string name="lane_streaks">現在%1$s　最長%2$s</string>
     <string name="percent">%d%%</string>
 

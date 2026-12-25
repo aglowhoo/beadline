@@ -190,4 +190,17 @@ class CoreTest {
         assertEquals(FocusStatus.PAUSED, r.session.status)
         assertEquals(5 * 60_000L, r.session.remaining)
     }
+
+    @Test fun heatmapMonthLabels() {
+        fun date(m: Int, day: Int) = LocalDate.of(2026, m, day)
+        // 左端の列の8月は、9月の字と近いので書かない
+        assertEquals(
+            listOf(2 to date(9, 1), 6 to date(10, 1), 10 to date(11, 1), 15 to date(12, 1)),
+            monthLabels(date(8, 17), 19, today),
+        )
+        // 次の月まで離れていれば、左端にも始まりの月を書く
+        assertEquals(listOf(0 to date(10, 5), 3 to date(11, 1)), monthLabels(date(10, 5), 6, today))
+        // まだ来ていない1日は書かない
+        assertEquals(listOf(0 to date(12, 7)), monthLabels(date(12, 7), 4, date(12, 31)))
+    }
 }

@@ -91,6 +91,7 @@ fun TodayScreen(
         items(active, key = { it.id }) { habit ->
             HabitRow(habit, today, { onOpen(habit) }, { onTap(habit) }, { onLongPress(habit) })
         }
+        item { LongPressHint() }
         if (pausedCount > 0) item { PausedLink(pausedCount, onPaused) }
         // 右下のボタンに最後の行が隠れないように
         item { Spacer(Modifier.height(88.dp)) }
@@ -184,9 +185,9 @@ private fun HabitRow(habit: Habit, today: LocalDate, onOpen: () -> Unit, onTap: 
 fun LocalThreadColorsValue(index: Int): Color =
     com.aglowhoo.beadline.ui.theme.LocalThreadColors.current[index.coerceIn(0, 5)]
 
-/** 右の面。押すと記録する。量の習慣は下から満ちる */
+/** 右の面。押すと記録する。量の習慣は下から満ちる。習慣の画面でも使う */
 @Composable
-private fun Tile(habit: Habit, today: LocalDate, color: Color, onTap: () -> Unit, onLongPress: () -> Unit, modifier: Modifier) {
+fun Tile(habit: Habit, today: LocalDate, color: Color, onTap: () -> Unit, onLongPress: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val background = MaterialTheme.colorScheme.background
     val rule = habit.ruleAt(today)
@@ -260,6 +261,17 @@ fun Check(color: Color, size: androidx.compose.ui.unit.Dp = 30.dp, width: androi
         }
         drawPath(path, color, style = Stroke(width.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
+}
+
+/** 長押しに気づくための一行 */
+@Composable
+private fun LongPressHint() {
+    Text(
+        stringResource(R.string.long_press_hint),
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 12.sp,
+    )
 }
 
 @Composable

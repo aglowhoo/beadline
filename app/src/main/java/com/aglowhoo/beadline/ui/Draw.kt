@@ -24,10 +24,20 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.aglowhoo.beadline.R
 import com.aglowhoo.beadline.core.DayState
+import com.aglowhoo.beadline.core.monthLabels
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.format.TextStyle as DayNameStyle
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -95,23 +105,40 @@ fun BeadRing(done: Int, total: Int, color: Color, size: Dp, modifier: Modifier =
     }
 }
 
-/** 月〜日を縦、週を横に並べる */
+/** 月〜日を縦、週を横に並べる。上に月、左に曜日（月・水・金・日）を書く */
 @Composable
 fun Heatmap(today: LocalDate, color: Color, modifier: Modifier = Modifier, value: (LocalDate) -> Float) {
     val empty = MaterialTheme.colorScheme.surfaceContainerHighest
-    Canvas(modifier.fillMaxWidth().height(108.dp)) {
+    val context = LocalContext.current
+    val measurer = rememberTextMeasurer()
+    val style = TextStyle(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+    val weekdays = listOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY, DayOfWeek.SUNDAY)
+        .map { it to measurer.measure(it.getDisplayName(DayNameStyle.SHORT, context.appLocale()), style) }
+    // 文字を大きくしている端末でも、月の字がマスに重ならない高さにする
+    val header = with(LocalDensity.current) { weekdays.first().second.size.height.toDp() } + 4.dp
+    Canvas(modifier.fillMaxWidth().height(header + 108.dp)) {
         val cell = 12.dp.toPx()
         val pitch = 16.dp.toPx()
-        val weeks = minOf(19, ((size.width - 24.dp.toPx()) / pitch).toInt())
+        val top = header.toPx()
+        // 左右に20dpずつ残して、左に曜日を書く
+        val weeks = minOf(19, ((size.width - 40.dp.toPx()) / pitch).toInt())
         val left = (size.width - (weeks * pitch - 4.dp.toPx())) / 2
         val start = today.minusDays((today.dayOfWeek.value - 1).toLong()).minusWeeks(weeks - 1L)
+        for ((column, first) in monthLabels(start, weeks, today)) {
+            val text = measurer.measure(context.formatDate(first, R.string.pattern_month_short), style)
+            drawText(text, topLeft = Offset(minOf(left + column * pitch, size.width - text.size.width), 0f))
+        }
+        for ((day, text) in weekdays) {
+            val middle = top + (day.value - 1) * pitch + cell / 2
+            drawText(text, topLeft = Offset(left - 6.dp.toPx() - text.size.width, middle - text.size.height / 2f))
+        }
         var date = start
         while (date <= today) {
             val i = (date.toEpochDay() - start.toEpochDay()).toInt()
             val v = value(date)
             drawRoundRect(
                 if (v <= 0f) empty else lerp(empty, color, 0.25f + 0.75f * v.coerceAtMost(1f)),
-                Offset(left + (i / 7) * pitch, (i % 7) * pitch),
+                Offset(left + (i / 7) * pitch, top + (i % 7) * pitch),
                 Size(cell, cell), CornerRadius(5.dp.toPx()),
             )
             date = date.plusDays(1)

@@ -3,6 +3,7 @@ package com.aglowhoo.beadline.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aglowhoo.beadline.R
 import com.aglowhoo.beadline.core.Habit
+import com.aglowhoo.beadline.core.Kind
 import com.aglowhoo.beadline.core.dayState
 import com.aglowhoo.beadline.core.streak
 import com.aglowhoo.beadline.core.totalDone
@@ -52,6 +55,12 @@ fun HabitScreen(
     onResume: () -> Unit,
     onDelete: () -> Unit,
     onFocus: () -> Unit,
+    onTap: () -> Unit,
+    onLongPress: () -> Unit,
+    onRest: (Boolean) -> Unit,
+    onFix: () -> Unit,
+    onMemo: () -> Unit,
+    snackbarHost: @Composable () -> Unit,
 ) {
     var menu by remember { mutableStateOf(false) }
     var confirm by rememberSaveable { mutableStateOf(false) }
@@ -59,6 +68,7 @@ fun HabitScreen(
     val s = streak(habit, today)
     val goal = habit.goalDays.takeIf { !s.weekly }
     Scaffold(
+        snackbarHost = snackbarHost,
         topBar = {
             TopBar(habit.name, onBack) {
                 Box {
@@ -107,6 +117,10 @@ fun HabitScreen(
                     stringResource(R.string.total),
                 )
             }
+            if (!habit.paused) {
+                Spacer(Modifier.height(16.dp))
+                TodayRecord(habit, today, color, onTap, onLongPress, onRest, onFix, onMemo)
+            }
             Spacer(Modifier.height(20.dp))
             Heatmap(today, color) { date ->
                 dayValue(dayState(habit, date, today), habit.day(date).amount, habit.ruleAt(date).target)
@@ -123,6 +137,32 @@ fun HabitScreen(
     }
     if (confirm) {
         DeleteDialog(habit, { confirm = false }, if (habit.paused) null else onPause, onDelete)
+    }
+}
+
+/** 今日の分。右の面は今日の画面と同じで、長押しの中の操作は文字のボタンにも出す */
+@Composable
+private fun TodayRecord(
+    habit: Habit,
+    today: LocalDate,
+    color: Color,
+    onTap: () -> Unit,
+    onLongPress: () -> Unit,
+    onRest: (Boolean) -> Unit,
+    onFix: () -> Unit,
+    onMemo: () -> Unit,
+) {
+    val rest = habit.day(today).rest
+    Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.tab_today), Modifier.weight(1f), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Tile(habit, today, color, onTap, onLongPress)
+    }
+    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+        TextButton({ onRest(!rest) }) { Text(stringResource(if (rest) R.string.undo_rest else R.string.rest_today)) }
+        if (habit.ruleAt(today).kind == Kind.AMOUNT) {
+            TextButton(onFix) { Text(stringResource(R.string.fix_amount)) }
+        }
+        TextButton(onMemo) { Text(stringResource(R.string.write_memo)) }
     }
 }
 

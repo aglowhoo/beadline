@@ -171,6 +171,19 @@ fun rate(h: Habit, period: Period, today: LocalDate): Rate {
     return Rate(done, expected)
 }
 
+/**
+ * ヒートマップ（1列が1週）の上に書く月。返すのは、列の番号と、その月の日付。
+ * その月の1日が入る列に書く。左端の列には、次の月の字と重ならないときだけ、始まりの月を書く。
+ */
+fun monthLabels(start: LocalDate, weeks: Int, today: LocalDate): List<Pair<Int, LocalDate>> {
+    val firsts = (0 until weeks).mapNotNull { column ->
+        dates(start.plusWeeks(column.toLong()), minOf(start.plusWeeks(column.toLong()).plusDays(6), today))
+            .firstOrNull { it.dayOfMonth == 1 }
+            ?.let { column to it }
+    }
+    return if (firsts.isEmpty() || firsts.first().first >= 3) listOf(0 to start) + firsts else firsts
+}
+
 /** 全部の習慣をまとめた1日。カレンダーとヒートマップに使う。 */
 data class Overall(val done: Int, val expected: Int, val rested: Int) {
     val full: Boolean get() = expected > 0 && done >= expected
