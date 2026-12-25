@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Beadline</string>
+
+    <!-- 下のタブ -->
+    <string name="tab_today">今日</string>
+    <string name="tab_focus">集中</string>
+    <string name="tab_calendar">カレンダー</string>
+    <string name="tab_stats">統計</string>
+
+    <!-- 日付と曜日の言語。翻訳するときは、その言語のコードにする -->
+    <string name="locale_tag" translatable="false">ja</string>
+
+    <!-- 日付の形 -->
+    <string name="pattern_header">M月d日（E）</string>
+    <string name="pattern_day">M月d日</string>
+    <string name="pattern_month">yyyy年M月</string>
+
+    <!-- 今日 -->
+    <string name="settings">設定</string>
+    <string name="add_habit">習慣を追加</string>
+    <string name="empty_title">習慣はまだありません</string>
+    <string name="empty_text">最初の1粒から始めます。</string>
+    <string name="paused_count">休止中の習慣 %d件</string>
+    <string name="recorded">%sを記録しました</string>
+    <string name="memo">メモ</string>
+    <string name="undo_record">取り消す</string>
+    <string name="rest_today">今日は休みにする</string>
+    <string name="rest_day">この日は休みにする</string>
+    <string name="write_memo">一言メモを書く</string>
+    <string name="edit">編集する</string>
+    <string name="pause">休止する</string>
+    <string name="memo_title">%sの一言メモ</string>
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="back">戻る</string>
+    <string name="menu">メニュー</string>
+    <string name="close">閉じる</string>
+
+    <!-- 量と時間 -->
+    <string name="days">%d日</string>
+    <string name="weeks">%d週</string>
+    <string name="times">%d回</string>
+    <string name="minutes">%d分</string>
+    <string name="hours">%d時間</string>
+    <string name="hours_minutes">%1$d時間%2$d分</string>
+    <string name="cups">%d杯</string>
+    <string name="pages">%dページ</string>
+    <string name="unit_cup">杯</string>
+    <string name="unit_minute">分</string>
+    <string name="unit_time">回</string>
+    <string name="unit_page">ページ</string>
+    <string name="of_target">/ %s</string>
+
+    <!-- 習慣の画面 -->
+    <string name="until_goal">%1$d日まで あと%2$d日</string>
+    <string name="unit_weeks_label">週</string>
+    <string name="unit_days_label">日</string>
+    <string name="current">現在</string>
+    <string name="longest">最長</string>
+    <string name="total">合計</string>
+    <string name="start_focus">集中を始める</string>
+    <string name="resume_habit">再開する</string>
+    <string name="delete">削除する</string>
+    <string name="delete_title">「%s」を削除しますか？</string>
+    <string name="delete_text">これまでの記録も消えて、元に戻せません。記録を残すなら、休止にできます。</string>
+
+    <!-- 目標の達成 -->
+    <string name="goal_title">輪がつながりました</string>
+    <string name="goal_text">%1$sが%2$d日続きました</string>
+    <string name="goal_next">次の目標</string>
+    <string name="goal_apply">この目標にする</string>
+
+    <!-- 追加と編集 -->
+    <string name="edit_habit">習慣を編集</string>
+    <string name="name">名前</string>
+    <string name="name_hint">例：水を飲む</string>
+    <string name="color">色</string>
+    <string name="color_number">色%d</string>
+    <string name="how_to_record">記録のしかた</string>
+    <string name="kind_check">やった／やっていない</string>
+    <string name="kind_amount">回数・量</string>
+    <string name="done_at">%sで達成</string>
+    <string name="repeat">くり返し</string>
+    <string name="every_day">毎日</string>
+    <string name="on_weekdays">曜日指定</string>
+    <string name="times_a_week">週にN回</string>
+    <string name="per_week">回／週</string>
+    <string name="goal_days">目標の日数</string>
+    <string name="no_goal">決めない</string>
+    <string name="other_days">ほかの日数</string>
+    <string name="reminders">リマインダー（3つまで）</string>
+    <string name="add_time">時刻を追加</string>
+    <string name="remove_time">%sを消す</string>
+    <string name="decrease">減らす</string>
+    <string name="increase">増やす</string>
+
+    <!-- 休止中 -->
+    <string name="paused_habits">休止中の習慣</string>
+    <string name="paused_detail">%1$sから休止中。最長%2$s、合計%3$s</string>
+    <string name="no_paused">休止中の習慣はありません</string>
+
+    <!-- 統計 -->
+    <string name="period_week">週</string>
+    <string name="period_month">月</string>
+    <string name="period_year">年</string>
+    <string name="overall_rate">全体の達成率</string>
+    <string name="lane_streaks">現在%1$s　最長%2$s</string>
+    <string name="percent">%d%%</string>
+
+    <!-- 集中 -->
+    <string name="pick_habit">どの習慣の時間にしますか</string>
+    <string name="focus_no_habit">習慣と結び付けない</string>
+    <string name="focus_no_habit_short">集中</string>
+    <string name="sets">%dセット</string>
+    <string name="focus_times">作業%1$d分、休憩%2$d分</string>
+    <string name="focus_long_break">4セット目のあとは%d分休憩</string>
+    <string name="focus_total">全部で%s</string>
+    <string name="start">始める</string>
+    <string name="set_progress">%1$d / %2$dセット</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_stop">終了する</string>
+    <string name="sets_of">%1$d分を%2$dセット</string>
+    <string name="recorded_minutes">%1$sに%2$sを記録しました</string>
+    <string name="done_today">今日の分は達成です</string>
+
+    <!-- 通知 -->
+    <string name="channel_reminder">リマインダー</string>
+    <string name="channel_focus_running">集中の途中</string>
+    <string name="channel_focus_phase">集中の区切り</string>
+    <string name="reminder_amount">今日はまだ %1$d / %2$sです</string>
+    <string name="action_record">記録する</string>
+    <string name="notify_focus">集中　%1$d / %2$dセット</string>
+    <string name="notify_paused">%1$s　残り %2$d:%3$02d</string>
+    <string name="notify_finished">集中が終わりました</string>
+
+    <!-- 設定 -->
+    <string name="group_display">表示</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">端末に合わせる</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="group_record">記録</string>
+    <string name="cutoff">日付の切り替え</string>
+    <string name="cutoff_hour">午前%d時</string>
+    <string name="cutoff_text">この時刻までは、前の日の記録になります</string>
+    <string name="group_focus">集中</string>
+    <string name="work_time">作業の時間</string>
+    <string name="break_time">休憩の時間</string>
+    <string name="set_count">セット数</string>
+    <string name="group_data">データ</string>
+    <string name="export">バックアップを書き出す</string>
+    <string name="import_backup">バックアップを読み込む</string>
+    <string name="import_title">バックアップを読み込みますか？</string>
+    <string name="import_text">今ある記録は、読み込む内容に置きかわります。</string>
+    <string name="import_do">読み込む</string>
+    <string name="group_app">このアプリ</string>
+    <string name="licenses">ライセンス</string>
+    <string name="version">バージョン</string>
+    <string name="licenses_libraries">AndroidX・Jetpack Compose・Kotlin など</string>
+    <string name="licenses_apache">ライブラリ。Apache License 2.0</string>
+
+    <string name="step_label">1回で増える量</string>
+    <string name="fix_amount">量を直す</string>
+    <string name="ok">決定</string>
+    <string name="amount_of_habit">%sの量</string>
+    <string name="undo_rest">休みを取り消す</string>
+    <string name="action_resume">再開</string>
+    <string name="focused_minutes">%s集中しました</string>
+    <string name="notify_break">休憩　%1$d / %2$dセット</string>
+    <string name="notify_work_start">作業を始める時間です</string>
+    <string name="notify_break_start">休憩の時間です</string>
+    <string name="break_label">休憩</string>
+    <string name="reminder_check">今日はまだ記録がありません</string>
+    <string name="undo_import">読み込む前に戻す</string>
+    <string name="undo_import_title">読み込む前の状態に戻しますか？</string>
+    <string name="undo_import_text">読み込んだあとにつけた記録は消えます。</string>
+    <string name="undo_import_do">戻す</string>
+    <string name="exported">バックアップを書き出しました</string>
+    <string name="imported">バックアップを読み込みました</string>
+    <string name="restored">読み込む前に戻しました</string>
+    <string name="export_failed">書き出せませんでした</string>
+    <string name="import_failed">このファイルは読み込めません</string>
+    <string name="import_newer">新しい版のアプリで書き出したファイルです。アプリを更新してから読み込んでください</string>
+    <string name="no_notification_permission">通知が許可されていないため、知らせを出せません</string>
+    <string name="state_done">達成</string>
+    <string name="state_rest">休み</string>
+    <string name="record_habit">%sを記録</string>
+    <string name="previous_month">前の月</string>
+    <string name="next_month">次の月</string>
+</resources>

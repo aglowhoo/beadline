@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 糸と粒。粒とチェックは中央の直径66の中に収める。糸は左の端まで伸ばす -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,54H66" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.5" />
+    <path android:fillColor="#FF8AB4FF" android:pathData="M22.5,54a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z" />
+    <path android:fillColor="#FFC2A4FF" android:pathData="M37.5,54a5.5,5.5 0 1,0 11,0a5.5,5.5 0 1,0 -11,0z" />
+    <path android:fillColor="#FF62D5A5" android:pathData="M52.5,54a15.5,15.5 0 1,0 31,0a15.5,15.5 0 1,0 -31,0z" />
+    <path
+        android:pathData="M61,54.5l4.8,4.8l9,-9.8"
+        android:strokeColor="#FF161D2A"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4" />
+</vector>
