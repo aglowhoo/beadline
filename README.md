@@ -2,6 +2,14 @@
 
 習慣を記録して、続いた日数と傾向を見るアプリです。1日が1粒で、続いた日は1本の糸でつながります。Android 12 以上のスマホ向けです。
 
+## 画面
+
+<p>
+  <img src="screenshots/today.png" alt="今日の画面" width="240">
+  <img src="screenshots/stats.png" alt="統計の画面" width="240">
+  <img src="screenshots/calendar.png" alt="カレンダーの画面（ダーク）" width="240">
+</p>
+
 ## できること
 
 - 今日の画面で、右の面を押して記録する
